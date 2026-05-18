@@ -1,34 +1,66 @@
-# TODO-1: Ask the user for input
-# TODO-2: Save data into dictionary {name: price}
-# TODO-3: Whether if new bids need to be added
-# TODO-4: Compare bids in dictionary
+import random
 
-import art
-print(art.logo)
+# TODO-1: - Update the word list to use the 'word_list' from hangman_words.py
+import hangman_words
+lives = 6
 
-def find_highest_bidder(bid_war):
-    bid_2 = 0
-    winner = ""
+# TODO-3: - Import the logo from hangman_art.py and print it at the start of the game.
+import hangman_art
 
-    for key in bid_war:
-        if bid_war[key] > bid_2:
-            bid_2 = bid_war[key]
-            winner = key
+print(hangman_art.logo)
 
-    print(f"The winner of bidding is: {winner} with a bid amount of: {bid_2}")
+chosen_word = random.choice(hangman_words.countries)
 
-bid_war = {}
-bidding = False
+placeholder = ""
+word_length = len(chosen_word)
+for position in range(word_length):
+    placeholder += "_"
+print("Word to guess: " + placeholder)
 
-while not bidding:
-    name = input("Enter your name:\n")
-    bid = int(input("Enter your bid amount:\n₹"))
-    bid_war[name] = bid
-    new_bid = input("Is there any other bidder? Type 'yes or 'no':\n")
-    if new_bid == "yes":
-        print("\n" * 100)
-    else:
-        bidding = True
-        print("Bidding process is completed!")
-        find_highest_bidder(bid_war)
+game_over = False
+correct_letters = []
+
+while not game_over:
+
+    # TODO-6: - Update the code below to tell the user how many lives they have left.
+    print("****************************<???>/", lives, "LIVES LEFT****************************")
+    guess = input("Guess a letter: ").lower()
+
+    # TODO-4: - If the user has entered a letter they've already guessed, print the letter and let them know.
+    if guess in correct_letters:
+        print(f"You have already guessed {guess}!")
+
+    display = ""
+
+    for letter in chosen_word:
+        if letter == guess:
+            display += letter
+            correct_letters.append(guess)
+        elif letter in correct_letters:
+            display += letter
+        else:
+            display += "_"
+
+    print("Word to guess: " + display)
+
+    # TODO-5: - If the letter is not in the chosen_word, print out the letter and let them know it's not in the word.
+    #  e.g. You guessed d, that's not in the word. You lose a life.
+
+    if guess not in chosen_word:
+        lives -= 1
+        print("You guessed the wrong letter. You lose a life!")
+
+        if lives == 0:
+            game_over = True
+
+            # TODO 7: - Update the print statement below to give the user the correct word they were trying to guess.
+            print(f"***********************YOU LOSE**********************")
+            print("The correct word was: " + chosen_word)
+
+    if "_" not in display:
+        game_over = True
+        print("****************************YOU WIN****************************")
+
+    # TODO-2: - Update the code below to use the stages List from the file hangman_art.py
+    print(hangman_art.stages[lives])
 
